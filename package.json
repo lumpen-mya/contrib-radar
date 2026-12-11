@@ -1,0 +1,48 @@
+{
+  "name": "contrib-radar",
+  "version": "0.1.0",
+  "description": "Before you open a pull request: see whether a GitHub repo actually merges outside contributions, how fast, and what its rules are (CLA, DCO, AI-disclosure policy, issue assignment). Zero-dependency CLI + library.",
+  "license": "MIT",
+  "author": "lumpen-mya",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/lumpen-mya/contrib-radar.git"
+  },
+  "keywords": [
+    "github",
+    "open-source",
+    "contributing",
+    "pull-request",
+    "first-contribution",
+    "cla",
+    "dco",
+    "ai-policy",
+    "maintainers",
+    "cli"
+  ],
+  "type": "module",
+  "bin": {
+    "contrib-radar": "dist/bin.js"
+  },
+  "main": "dist/index.js",
+  "types": "dist/index.d.ts",
+  "files": [
+    "dist",
+    "README.md",
+    "LICENSE"
+  ],
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "build": "rm -rf dist && tsc -p tsconfig.build.json",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "prepublishOnly": "npm run typecheck && npm test && npm run build"
+  },
+  "devDependencies": {
+    "@types/node": "^20.19.43",
+    "typescript": "^7.0.2",
+    "vitest": "^4.1.12"
+  }
+}
